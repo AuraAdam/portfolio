@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muhammad Adam — IT student &amp; builder</title>
+  <meta name="claude:search" content="A dark, cinematic personal portfolio website for an IT diploma student looking for an internship. Visitors read about his projects, skills and journey, drag a swinging ID card on a lanyard, and switch between English and Bahasa Melayu. Mint green on near-black with bold type and code-rain motion, like a developer portfolio or online resume.">
+  <meta name="description" content="Portfolio of Muhammad Adam, Diploma IT student at Kolej Vokasional Pasir Mas. Blindspot Guard (4th, Malaysia Techlympics 2026), KVPM E-Foodhub and EduAI. Open for OJT, 15 March – 30 July 2027.">
+  <meta name="theme-color" content="#070B09">
+  <meta property="og:title" content="Muhammad Adam — IT student &amp; builder">
+  <meta property="og:description" content="Blindspot Guard, KVPM E-Foodhub and EduAI. Open for OJT, 15 March – 30 July 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/extras.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <!-- Loader -->
+  <div class="loader" id="loader" role="dialog" aria-label="Welcome">
+    <div class="loader__words"><span>Design</span><span>Build</span><span>Test</span></div>
+    <div class="loader__bar"><i></i></div>
+    <div class="loader__count" id="loaderCount">000</div>
+    <div class="loader__name">Muhammad Adam · Portfolio 2026</div>
+    <div class="gate" id="gate">
+      <p class="gate__hint" data-i18n="gate.hint">Best with sound</p>
+      <div class="gate__btns">
+        <button class="btn btn--primary gate__music" type="button" id="gateMusic"><span class="gate__vinyl" aria-hidden="true"></span><span data-i18n="gate.music">Enter with music</span></button>
+        <button class="btn btn--ghost" type="button" id="gateQuiet"><span data-i18n="gate.quiet">Enter quietly</span></button>
+      </div>
+      <p class="gate__song"><span data-i18n="gate.song">Soundtrack</span> · Into You — Altare.alt, Eclipse</p>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a class="nav__mark" href="#home" aria-label="Muhammad Adam, home">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 23 16 8l7 15M11.8 17.5h8.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#work" data-i18n="nav.work">Projects</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#journey" data-i18n="nav.journey">Journey</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="nav__tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ms" aria-pressed="false">BM</button>
+      </div>
+      <a class="btn btn--small btn--ghost nav__cv" href="assets/files/Resume_Muhammad_Adam.pdf" download data-i18n="cta.cv">Download CV</a>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <div class="sheet" id="sheet" hidden>
+    <nav aria-label="Mobile">
+      <a href="#work" data-i18n="nav.work">Projects</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#journey" data-i18n="nav.journey">Journey</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="assets/files/Resume_Muhammad_Adam.pdf" download data-i18n="cta.cv">Download CV</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <canvas class="hero__rain" id="rain" aria-hidden="true"></canvas>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Hello, I'm</span></p>
+          <h1 class="hero__name" id="hero-title">
+            <span class="line"><span>Muhammad</span></span>
+            <span class="line line--outline"><span>Adam</span></span>
+          </h1>
+          <p class="hero__lead" data-i18n-html="hero.lead">An <em>IT student</em> who builds things that work.</p>
+          <p class="hero__text" data-i18n="hero.text">From an AI camera that warns pedestrians about hidden cars, to a live food-ordering marketplace for my college. Diploma Teknologi Maklumat dan Komunikasi at Kolej Vokasional Pasir Mas.</p>
+          <ul class="hero__meta">
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-i18n="hero.loc">Pasir Mas, Kelantan · willing to relocate</span></li>
+            <li class="hero__status"><span class="dot dot--live" aria-hidden="true"></span><span data-i18n="hero.status">Open for OJT · 15 Mar – 30 Jul 2027</span></li>
+          </ul>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#work"><span data-i18n="cta.work">See my projects</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+            <a class="btn btn--ghost" href="assets/files/Resume_Muhammad_Adam.pdf" download><span data-i18n="cta.cv">Download CV</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+          </div>
+        </div>
+
+        <div class="lanyard" id="lanyard">
+          <canvas class="lanyard__strap" id="strap" aria-hidden="true"></canvas>
+          <figure class="idcard" id="idcard" tabindex="-1" data-cursor="Drag">
+            <div class="idcard__clip" aria-hidden="true"></div>
+            <div class="idcard__top"><span>KVPM · DIPLOMA IT</span><span class="idcard__chip" aria-hidden="true"></span></div>
+            <img class="idcard__photo" src="assets/img/adam.jpg" width="480" height="600" alt="Portrait of Muhammad Adam in a black suit and red tie">
+            <figcaption>
+              <strong>Muhammad<br>Adam</strong>
+              <span class="idcard__role" data-i18n="card.role">IT Support Intern</span>
+              <span class="idcard__dates">15.03 — 30.07.2027</span>
+            </figcaption>
+            <div class="idcard__foot" aria-hidden="true"><span>AURA</span><span class="bars"></span></div>
+          </figure>
+          <p class="lanyard__hint" aria-hidden="true" data-i18n="card.hint">Drag the card</p>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#proof" aria-label="Scroll to highlights"><span data-i18n="hero.scroll">Scroll</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- Proof -->
+    <section class="proof" id="proof" aria-label="Highlights">
+      <div class="wrap proof__grid">
+        <article class="stat reveal">
+          <p class="stat__num stat__num--gold"><span data-count="4">4</span><sup>th</sup></p>
+          <p class="stat__label" data-i18n-html="stat.1">National final, <em>Malaysia Techlympics 2026</em> — AI Innovation</p>
+        </article>
+        <article class="stat reveal">
+          <p class="stat__num stat__num--gold"><span data-count="5">5</span><sup>th</sup></p>
+          <p class="stat__label" data-i18n-html="stat.2">National level, <em>Techlympics 2025</em> — MAICY category</p>
+        </article>
+        <article class="stat reveal">
+          <p class="stat__num"><span data-count="3.62" data-decimals="2">3.62</span></p>
+          <p class="stat__label" data-i18n="stat.3">CGPA, Diploma Teknologi Maklumat dan Komunikasi</p>
+        </article>
+        <article class="stat reveal">
+          <p class="stat__num"><span data-count="5">5</span><sup data-i18n="stat.yrs">yrs</sup></p>
+          <p class="stat__label" data-i18n="stat.4">Part-time work with customers, cash and POS systems</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="marquee">
+      <p class="sr-only">Tools I use: Python, YOLOv8n, ByteTrack, Arduino Uno, Node.js, PostgreSQL, HTML · CSS · JS, TypeScript, Netlify, Playwright, Blender, Git &amp; GitHub, Windows, Networking basics</p>
+      <ul class="marquee__row" aria-hidden="true"><li>Python</li><li>YOLOv8n</li><li>ByteTrack</li><li>Arduino Uno</li><li>Node.js</li><li>PostgreSQL</li><li>HTML · CSS · JS</li><li>TypeScript</li><li>Netlify</li><li>Playwright</li><li>Blender</li><li>Git &amp; GitHub</li><li>Windows</li><li>Networking basics</li><li>Python</li><li>YOLOv8n</li><li>ByteTrack</li><li>Arduino Uno</li><li>Node.js</li><li>PostgreSQL</li><li>HTML · CSS · JS</li><li>TypeScript</li><li>Netlify</li><li>Playwright</li><li>Blender</li><li>Git &amp; GitHub</li><li>Windows</li><li>Networking basics</li></ul>
+    </div>
+
+    <!-- Featured: Blindspot Guard -->
+    <section class="feature" id="work" aria-labelledby="bg-title">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="eyebrow"><span class="num">01</span><span data-i18n="bg.eyebrow">Featured project · Techlympics 2026</span></p>
+          <h2 id="bg-title" data-i18n-html="bg.title">Blindspot <em>Guard</em></h2>
+          <p class="head__lead" data-i18n="bg.lead">An AI camera that sees the car you can't — and warns you before you step out.</p>
+        </header>
+
+        <figure class="film" id="film" data-cursor="Play">
+          <div class="film__frame">
+            <video class="film__video" id="filmVideo" poster="assets/img/blindspot-poster.jpg" muted loop playsinline preload="metadata" data-loop="assets/video/blindspot-loop.mp4" data-full="assets/video/blindspot-demo.mp4" aria-label="Blindspot Guard 3D demo animation">
+              <source src="assets/video/blindspot-loop.mp4" type="video/mp4">
+            </video>
+            <div class="film__hud" aria-hidden="true">
+              <span class="hud hud--tl"><i class="rec"></i>REC · CAM 01</span>
+              <span class="hud hud--tr">YOLOv8n · ByteTrack</span>
+              <span class="hud hud--bl">BLINDSPOT GUARD · 3D DEMO</span>
+              <span class="hud hud--br" id="filmTime">00:00</span>
+              <i class="corner corner--tl"></i><i class="corner corner--tr"></i><i class="corner corner--bl"></i><i class="corner corner--br"></i>
+            </div>
+            <button class="film__play" id="filmPlay" type="button">
+              <span class="film__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+              <span><b data-i18n="film.play">Watch the full demo</b><small data-i18n="film.meta">1 min · with sound</small></span>
+            </button>
+          </div>
+          <figcaption class="film__cap"><span data-i18n="film.cap">3D animation of how Blindspot Guard spots a hidden car, works out its time to the crossing, and warns the pedestrian.</span></figcaption>
+        </figure>
+
+        <div class="story">
+          <div class="story__steps">
+            <article class="step reveal" data-state="danger">
+              <p class="step__num">01</p>
+              <h3 data-i18n="bg.s1.t">The problem</h3>
+              <p data-i18n="bg.s1.p">A bus parked near a crossing hides oncoming cars. The pedestrian sees an empty road and steps out; the driver can't see them either.</p>
+            </article>
+            <article class="step reveal" data-state="safe">
+              <p class="step__num">02</p>
+              <h3 data-i18n="bg.s2.t">How it sees</h3>
+              <p data-i18n="bg.s2.p">A camera feeds a Python program running YOLOv8n, which spots cars, buses and people. ByteTrack gives every vehicle an ID and follows it frame by frame.</p>
+              <ul class="tags"><li>Python</li><li>YOLOv8n</li><li>ByteTrack</li></ul>
+            </article>
+            <article class="step reveal" data-state="caution">
+              <p class="step__num">03</p>
+              <h3 data-i18n="bg.s3.t">How it decides</h3>
+              <p data-i18n="bg.s3.p">It works out each car's speed and how many seconds it is from the crossing. It only warns when a pedestrian is actually waiting there.</p>
+            </article>
+            <article class="step reveal" data-state="danger">
+              <p class="step__num">04</p>
+              <h3 data-i18n="bg.s4.t">How it warns</h3>
+              <p data-i18n="bg.s4.p">An Arduino Uno drives a traffic-light beacon and a buzzer: green is safe, blinking yellow is caution, red with beeping is danger.</p>
+              <ul class="tags"><li>Arduino Uno</li><li>USB serial</li><li>LEDs + buzzer</li></ul>
+            </article>
+            <article class="step reveal" data-state="safe">
+              <p class="step__num">05</p>
+              <h3 data-i18n="bg.s5.t">What it achieved</h3>
+              <p data-i18n="bg.s5.p">236 warning changes logged in four days of testing (12–15 Nov 2026), at about 20 frames per second. Then 4th place in the AI Innovation category at the national final.</p>
+            </article>
+            <article class="step step--role reveal" data-state="safe">
+              <p class="step__num" data-i18n="bg.role.t">My role</p>
+              <p data-i18n="bg.role.p">Team lead of four. I designed the system, built and wired the electronics myself, and wrote the Python software with AI assistance (Claude).</p>
+            </article>
+          </div>
+
+          <div class="story__stage" aria-hidden="true">
+            <div class="beacon" id="beacon" data-state="safe">
+              <div class="beacon__head">
+                <span class="lamp lamp--r"></span>
+                <span class="lamp lamp--y"></span>
+                <span class="lamp lamp--g"></span>
+              </div>
+              <div class="beacon__pole"></div>
+              <div class="beacon__readout">
+                <span class="beacon__state" data-label-safe="SAFE" data-label-caution="CAUTION" data-label-danger="DANGER">SAFE</span>
+                <span class="beacon__fps">YOLOv8n · ~20 fps</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Other projects -->
+    <section class="projects" aria-labelledby="proj-title">
+      <div class="wrap">
+        <header class="head head--row reveal">
+          <div>
+            <p class="eyebrow"><span class="num">02</span><span data-i18n="proj.eyebrow">More work</span></p>
+            <h2 id="proj-title" data-i18n-html="proj.title">Things I've <em>built</em></h2>
+          </div>
+          <a class="quiet" href="https://github.com/AuraAdam" target="_blank" rel="noopener"><span data-i18n="proj.gh">All code on GitHub</span> <span aria-hidden="true">↗</span></a>
+        </header>
+
+        <div class="cards">
+          <article class="card reveal">
+            <figure class="media">
+              <img src="assets/img/efoodhub.jpg" width="1280" height="628" loading="lazy" alt="KVPM E-Foodhub homepage: 'Pesan dulu, ambil tanpa beratur' with campus stall illustrations">
+            </figure>
+            <div class="card__body">
+              <p class="card__meta">2026 · <span data-i18n="ef.meta">Lead developer, team project</span></p>
+              <h3>KVPM E-Foodhub</h3>
+              <p data-i18n="ef.p">A live marketplace where students and staff of KV Pasir Mas order from campus stalls and collect without queuing. Buyer, seller and admin roles, in Bahasa Melayu and English.</p>
+              <ul class="tags"><li>HTML · CSS · JS</li><li>Node.js</li><li>PostgreSQL</li><li>Netlify</li><li>Playwright</li></ul>
+              <p class="card__note" data-i18n="ef.note">Tested with 34 automated API tests, a browser test and an 80-case UAT form.</p>
+              <div class="card__links">
+                <a class="quiet" href="https://kvpm-efoodhub.netlify.app" target="_blank" rel="noopener"><span data-i18n="link.live">Live site</span> <span aria-hidden="true">↗</span></a>
+                <a class="quiet" href="https://github.com/AuraAdam/kvpm-e-foodhub" target="_blank" rel="noopener"><span data-i18n="ef.code">Earlier PHP version</span> <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <figure class="media">
+              <img src="assets/img/eduai.jpg" width="1259" height="721" loading="lazy" alt="EduAI dashboard: today's schedule, pending tasks, quick access to notes, AI tutor and reminders, and a 25-minute focus timer">
+            </figure>
+            <div class="card__body">
+              <p class="card__meta">2025 · <span data-i18n="edu.meta">5th place, Techlympics 2025</span></p>
+              <h3>EduAI</h3>
+              <p data-i18n="edu.p">A personal AI study assistant: an AI tutor, scheduling, notes, reminders, a progress dashboard and Bahasa Melayu–English translation.</p>
+              <ul class="tags"><li>Google AI Studio</li><li>TypeScript</li></ul>
+              <div class="card__links">
+                <a class="quiet" href="https://edu-ai-your-personal-study-assistant.ai.studio" target="_blank" rel="noopener"><span data-i18n="link.app">Open the app</span> <span aria-hidden="true">↗</span></a>
+                <a class="quiet" href="https://github.com/AuraAdam/EduAi" target="_blank" rel="noopener"><span data-i18n="link.code">Code</span> <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D work -->
+    <section class="renders" aria-labelledby="r-title">
+      <div class="wrap">
+        <header class="head head--row reveal">
+          <div>
+            <p class="eyebrow"><span class="num">03</span><span data-i18n="r.eyebrow">On the side · Blender</span></p>
+            <h2 id="r-title" data-i18n-html="r.title">3D <em>work</em></h2>
+          </div>
+          <a class="quiet" href="https://www.threads.net/@adam_.aura" target="_blank" rel="noopener"><span data-i18n="r.more">More on Threads @adam_.aura</span> <span aria-hidden="true">↗</span></a>
+        </header>
+        <p class="head__lead reveal" data-i18n="r.lead">Paid 3D work for clients plus my own practice pieces, modelled and rendered in Blender. I'm still a beginner, and I'm learning fast.</p>
+      </div>
+      <div class="gallery">
+        <ul class="gallery__track" id="gallery" tabindex="0" aria-label="Blender work, scroll sideways">
+          <li class="shot">
+            <button class="shot__btn" type="button" data-cursor="View" data-full="assets/img/render-pokeball.jpg" aria-label="View larger: Poké Ball fan render">
+              <img src="assets/img/render-pokeball.jpg" width="1080" height="810" loading="lazy" alt="Two Poké Balls rendered on a curved dark track under teal studio light">
+            </button>
+            <p class="shot__cap"><span class="shot__n">01</span> <b data-i18n="r.c1.t">Poké Ball fan render</b> <span data-i18n="r.c1.k">Rendered scene with studio lighting</span></p>
+          </li>
+          <li class="shot">
+            <button class="shot__btn" type="button" data-cursor="View" data-full="assets/img/render-blades.jpg" aria-label="View larger: Twin blades">
+              <img src="assets/img/render-blades.jpg" width="1100" height="692" loading="lazy" alt="A pair of red curved blades with twisted metal grips, modelled in Blender">
+            </button>
+            <p class="shot__cap"><span class="shot__n">02</span> <b data-i18n="r.c2.t">Twin blades</b> <span data-i18n="r.c2.k">Low-poly weapon model</span></p>
+          </li>
+          <li class="shot">
+            <button class="shot__btn" type="button" data-cursor="View" data-full="assets/img/render-katana.jpg" aria-label="View larger: Katana and saya">
+              <img src="assets/img/render-katana.jpg" width="581" height="807" loading="lazy" alt="A katana with a wrapped gold-diamond grip crossed over its black scabbard">
+            </button>
+            <p class="shot__cap"><span class="shot__n">03</span> <b data-i18n="r.c3.t">Katana and saya</b> <span data-i18n="r.c3.k">Hard-surface model</span></p>
+          </li>
+          <li class="shot">
+            <button class="shot__btn" type="button" data-cursor="View" data-full="assets/img/render-crown.jpg" aria-label="View larger: Flame crown">
+              <img src="assets/img/render-crown.jpg" width="883" height="602" loading="lazy" alt="A low-poly crown with flame-shaped spikes in orange-red">
+            </button>
+            <p class="shot__cap"><span class="shot__n">04</span> <b data-i18n="r.c4.t">Flame crown</b> <span data-i18n="r.c4.k">Low-poly prop</span></p>
+          </li>
+          <li class="shot">
+            <button class="shot__btn" type="button" data-cursor="View" data-full="assets/img/render-creature.jpg" aria-label="View larger: Creature study">
+              <img src="assets/img/render-creature.jpg" width="553" height="770" loading="lazy" alt="A grey creature sculpt with a cloud-like head and long clawed legs">
+            </button>
+            <p class="shot__cap"><span class="shot__n">05</span> <b data-i18n="r.c5.t">Creature study</b> <span data-i18n="r.c5.k">Character sculpt, work in progress</span></p>
+          </li>
+        </ul>
+        <div class="wrap gallery__nav">
+          <span class="gallery__count" id="galCount" aria-hidden="true">01 / 05</span>
+          <div class="gallery__btns">
+            <button class="round" type="button" id="galPrev" aria-label="Previous"><span aria-hidden="true">←</span></button>
+            <button class="round" type="button" id="galNext" aria-label="Next"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="skills" id="skills" aria-labelledby="sk-title">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="eyebrow"><span class="num">04</span><span data-i18n="sk.eyebrow">Skills</span></p>
+          <h2 id="sk-title" data-i18n-html="sk.title">Tools I <em>work with</em></h2>
+        </header>
+        <div class="tabs reveal" role="tablist" aria-label="Skill groups">
+          <button role="tab" id="t1" aria-controls="p1" aria-selected="true" data-i18n="sk.t1">IT support</button>
+          <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" data-i18n="sk.t2">Development</button>
+          <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1" data-i18n="sk.t3">AI &amp; hardware</button>
+          <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1" data-i18n="sk.t4">Analysis &amp; testing</button>
+        </div>
+        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+          <ul class="chips">
+            <li data-i18n="sk.1a">PC hardware maintenance</li><li data-i18n="sk.1b">Hardware troubleshooting</li><li data-i18n="sk.1c">Windows installation &amp; troubleshooting</li><li data-i18n="sk.1d">Software installation</li><li data-i18n="sk.1e">Basic network troubleshooting</li><li data-i18n="sk.1f">User support &amp; customer service</li>
+          </ul>
+        </div>
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+          <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>SQL</li><li>Python</li><li>Java <span data-i18n="lvl.basic">(basic)</span></li><li>Git &amp; GitHub</li></ul>
+        </div>
+        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+          <ul class="chips"><li data-i18n="sk.3a">AI-assisted development</li><li data-i18n="sk.3b">YOLOv8 object detection</li><li>Google AI Studio</li><li>Arduino</li><li data-i18n="sk.3c">3D modelling in Blender (beginner)</li></ul>
+        </div>
+        <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+          <ul class="chips"><li data-i18n="sk.4a">System analysis &amp; design</li><li>ERD · DFD</li><li data-i18n="sk.4b">Waterfall method</li><li data-i18n="sk.4c">User acceptance testing (UAT)</li><li data-i18n="sk.4d">Technical documentation</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey -->
+    <section class="journey" id="journey" aria-labelledby="j-title">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="eyebrow"><span class="num">05</span><span data-i18n="j.eyebrow">Journey</span></p>
+          <h2 id="j-title" data-i18n-html="j.title">How I <em>got here</em></h2>
+        </header>
+        <ol class="timeline">
+          <li class="tl reveal tl--next">
+            <p class="tl__when">Mar – Jul 2027</p>
+            <h3 data-i18n="j.1.t">Next: my IT internship (OJT)</h3>
+            <p data-i18n="j.1.p">Five months, 15 March to 30 July 2027. Looking for a team where I can do real IT support and systems work.</p>
+          </li>
+          <li class="tl reveal">
+            <p class="tl__when">Nov 2026</p>
+            <h3 data-i18n="j.2.t">4th place, Malaysia Techlympics 2026</h3>
+            <p data-i18n="j.2.p">National final, AI Innovation category, with Blindspot Guard and team AURA COMPANY.</p>
+          </li>
+          <li class="tl reveal">
+            <p class="tl__when" data-i18n="j.now">Now</p>
+            <h3>Diploma Teknologi Maklumat dan Komunikasi</h3>
+            <p data-i18n="j.3.p">Kolej Vokasional Pasir Mas, Semester 4. CGPA 3.62. MUET Band 3.5.</p>
+          </li>
+          <li class="tl reveal">
+            <p class="tl__when">2025 – 2026</p>
+            <h3 data-i18n="j.4.t">Naib Yang Dipertua II, MPP</h3>
+            <p data-i18n="j.4.p">Served as Second Vice President of the Student Representative Council at KV Pasir Mas.</p>
+          </li>
+          <li class="tl reveal">
+            <p class="tl__when" data-i18n="j.ongoing">Ongoing</p>
+            <h3 data-i18n="j.5.t">Freelance 3D designer</h3>
+            <p data-i18n="j.5.p">Part-time Blender commissions for paying clients.</p>
+          </li>
+          <li class="tl reveal">
+            <p class="tl__when">2025</p>
+            <h3 data-i18n="j.6.t">5th place, Techlympics 2025</h3>
+            <p data-i18n="j.6.p">National level, MAICY category, with EduAI. RM1,000 prize.</p>
+          </li>
+          <li class="tl reveal">
+            <p class="tl__when">2021 – 2026</p>
+            <h3 data-i18n="j.7.t">Part-time at Sutomyam Restaurant</h3>
+            <p data-i18n="j.7.p">Five years as waiter, barista and cashier during college breaks. In my final year there I took on supervisory work: cash closing, fixing POS problems, training new staff and handling salary payments.</p>
+          </li>
+        </ol>
+
+        <div class="creds reveal">
+          <p class="eyebrow" data-i18n="cred.eyebrow">Certifications</p>
+          <a class="cred" href="https://www.credly.com/users/muhammad-adam-mohd-adnan" target="_blank" rel="noopener">
+            <span class="cred__issuer">IBM SkillsBuild</span>
+            <span class="cred__name">Web Development Fundamentals</span>
+            <span class="quiet"><span data-i18n="cred.verify">Verify on Credly</span> <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact" aria-labelledby="c-title">
+      <div class="wrap contact__inner">
+        <p class="eyebrow reveal"><span class="num">06</span><span data-i18n="c.eyebrow">Contact</span></p>
+        <h2 class="contact__title reveal" id="c-title" data-i18n-html="c.title">Let's <em>talk.</em></h2>
+        <p class="head__lead reveal" data-i18n="c.lead">Need an IT intern from 15 March to 30 July 2027? I'd like to hear from you.</p>
+        <div class="contact__cta reveal">
+          <a class="btn btn--primary" href="mailto:muhamma.417992@gmail.com"><span data-i18n="c.email">Email me</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+          <a class="btn btn--ghost" href="https://wa.me/601161013358" target="_blank" rel="noopener"><span>WhatsApp</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6Z"/></svg></a>
+        </div>
+        <ul class="contact__list reveal">
+          <li><span class="k">Email</span><a href="mailto:muhamma.417992@gmail.com">muhamma.417992@gmail.com</a></li>
+          <li><span class="k" data-i18n="c.phone">Phone</span><a href="tel:+601161013358">011-6101 3358</a></li>
+          <li><span class="k">GitHub</span><a href="https://github.com/AuraAdam" target="_blank" rel="noopener">github.com/AuraAdam</a></li>
+          <li><span class="k">Threads</span><a href="https://www.threads.net/@adam_.aura" target="_blank" rel="noopener">@adam_.aura</a></li>
+          <li><span class="k">Credly</span><a href="https://www.credly.com/users/muhammad-adam-mohd-adnan" target="_blank" rel="noopener">muhammad-adam-mohd-adnan</a></li>
+          <li><span class="k">CV</span><a href="assets/files/Resume_Muhammad_Adam.pdf" download data-i18n="cta.cvpdf">Download PDF</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__top">
+      <p class="foot__status"><i aria-hidden="true"></i><span data-i18n="foot.status">Open for OJT · 15 Mar – 30 Jul 2027</span></p>
+      <p class="foot__clock">Pasir Mas, MY · <time id="clock">--:--</time> <span>GMT+8</span></p>
+    </div>
+    <p class="foot__mark" aria-hidden="true"><span>MUHAMMAD</span><span>ADAM</span></p>
+    <div class="wrap foot__inner">
+      <p>© 2026 Muhammad Adam bin Mohd Adnan</p>
+      <p data-i18n="foot.made">Designed and built in Pasir Mas, Kelantan.</p>
+      <a class="quiet" href="#home"><span data-i18n="foot.top">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <aside class="np" id="np" aria-label="Music player">
+    <div class="np__deck" aria-hidden="true">
+      <div class="np__disc"><div class="np__label" id="npLabel"><b>A</b></div></div>
+      <div class="np__arm"><i></i></div>
+    </div>
+    <div class="np__info">
+      <p class="np__eyebrow"><span class="np__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="npState" data-i18n="np.paused">Paused</span></p>
+      <p class="np__title">Into You</p>
+      <p class="np__artist">Altare.alt, Eclipse</p>
+      <div class="np__bar" aria-hidden="true"><i id="npProg"></i></div>
+      <p class="np__time" aria-hidden="true"><span id="npPos">0:00</span><span id="npNote"></span><span id="npDur">4:09</span></p>
+    </div>
+    <div class="np__ctrls">
+      <button class="np__btn np__play" id="npPlay" type="button" aria-pressed="false" aria-label="Play Into You">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <button class="np__btn np__more" id="npMore" type="button" aria-expanded="false" aria-controls="npPanel" aria-label="Show Spotify player">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="np__panel" id="npPanel">
+      <div class="np__embed"><div id="npEmbed"></div></div>
+      <a class="np__open" href="https://open.spotify.com/track/6EXKngefS01i0Wv7mM6GHM" target="_blank" rel="noopener"><span data-i18n="np.open">Open in Spotify</span> <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <dialog class="lightbox" id="lightbox" aria-label="Render preview">
+    <img id="lbImg" src="" alt="">
+    <button class="round lightbox__x" type="button" id="lbClose" aria-label="Close"><span aria-hidden="true">✕</span></button>
+  </dialog>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/vendor/lenis.min.js"></script>
+  <script src="assets/js/player.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/fx.js"></script>
+</body>
+</html>

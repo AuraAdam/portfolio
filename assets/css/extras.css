@@ -170,3 +170,5 @@ html.lenis, html.lenis body { height: auto; }
 
 .hero__name .line > span { white-space: nowrap; }
 @media (max-width: 600px) { .loader__name { bottom: 140px; } }
+/* Keep the name clear of the ID card on small laptops */
+@media (min-width: 1000px) and (max-width: 1279px) { .hero__name { font-size: 7.8vw; } }
